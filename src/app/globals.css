@@ -1,0 +1,14 @@
+@font-face {
+  font-family: "Readex Pro";
+  src: url("/branding/readex-pro.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root { --font-site: 'Readex Pro', sans-serif; --bs-body-font-family: var(--font-site); --bs-font-sans-serif: var(--font-site); }
+html { font-family: var(--font-site); }
+body { margin: 0; font-family: var(--font-site); font-optical-sizing: auto; }
+button, input, select, textarea, optgroup, option, table { font-family: inherit; }
+.ck { --ck-font-face: var(--font-site); }
+.readex-app { --bs-body-font-family: var(--font-site); --bs-font-sans-serif: var(--font-site); font-family: var(--font-site); }
+.readex-app :where(button, input, select, textarea, optgroup, option, table) { font-family: inherit; }

@@ -1,0 +1,13 @@
+
+> rj-holley-frontend@2.1.0 dev
+> dotenv -e .env -- next dev
+
+▲ Next.js 16.4.3 (Turbopack)
+- Local:         http://localhost:4001
+- Network:       http://192.168.2.18:4001
+- Environments: .env
+✓ Ready in 599ms
+✓ Running next.config.mjs took 24ms
+Creating turbopack project { dir: 'D:\\rj_holley_frontend', testMode: true }
+
+ GET / 200 in 559ms (next.js: 238ms, application-code: 320ms)

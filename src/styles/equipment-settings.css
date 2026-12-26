@@ -1,0 +1,15 @@
+.equipment-settings-tabs .btn.equipment-settings-tab[aria-pressed="true"],
+.equipment-settings-tabs .btn.equipment-settings-tab[aria-pressed="true"]:hover,
+.equipment-settings-tabs .btn.equipment-settings-tab[aria-pressed="true"]:focus-visible {
+  background: #021e3f !important;
+  border-color: #021e3f !important;
+  color: #fff !important;
+  box-shadow: 0 3px 9px #021e3f20;
+}
+.equipment-settings-tabs .btn.equipment-settings-tab[aria-pressed="false"] {
+  background: #fff;
+}
+.equipment-settings-tabs .btn.equipment-settings-tab:focus-visible {
+  outline: 3px solid #f7944a;
+  outline-offset: 3px;
+}

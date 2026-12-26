@@ -1,0 +1,64 @@
+/* Shared Users-list appearance for admin pages and their portal dialogs. */
+.admin-workspace .table-responsive + .d-flex {
+  margin-top: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+:is(.admin-workspace, body:has(.admin-workspace) .modal) table {
+  width: 100%;
+  margin-bottom: 0;
+  border: 1px solid #eceef2;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px 8px 0 0;
+  color: #262626;
+  --bs-table-bg: #fff;
+  --bs-table-color: #262626;
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: #f8f9fa;
+}
+:is(.admin-workspace, body:has(.admin-workspace) .modal) table > thead > tr > :is(th, td) {
+  background: #292b30 !important;
+  color: #fff !important;
+  padding: 15px !important;
+  font-weight: 500;
+  vertical-align: middle;
+  border: 0;
+  border-bottom: 1px solid #cbd0d5;
+  letter-spacing: 0;
+}
+:is(.admin-workspace, body:has(.admin-workspace) .modal) table > thead > tr:first-child > :first-child {
+  border-top-left-radius: 8px;
+}
+:is(.admin-workspace, body:has(.admin-workspace) .modal) table > thead > tr:first-child > :last-child {
+  border-top-right-radius: 8px;
+}
+:is(.admin-workspace, body:has(.admin-workspace) .modal) table > tbody > tr > :is(th, td),
+:is(.admin-workspace, body:has(.admin-workspace) .modal) table > tfoot > tr > :is(th, td) {
+  padding: 10px 15px !important;
+  vertical-align: middle;
+  color: #262626;
+  background-color: #fff;
+  border: 0;
+  border-bottom: 1px solid #eeede8 !important;
+}
+:is(.admin-workspace, body:has(.admin-workspace) .modal) table > :is(thead, tbody, tfoot) > tr > :first-child {
+  padding-left: 25px !important;
+}
+:is(.admin-workspace, body:has(.admin-workspace) .modal) table > :is(thead, tbody, tfoot) > tr > :last-child {
+  padding-right: 25px !important;
+}
+:is(.admin-workspace, body:has(.admin-workspace) .modal) table .sub-text {
+  color: #9d9d9d;
+  font-size: 12px;
+  margin-top: 5px;
+}
+.rjh-communication-detail { display: grid; gap: 18px 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+.rjh-communication-detail div { min-width: 0; }
+.rjh-communication-detail .full { grid-column: 1 / -1; }
+.rjh-communication-detail dt { color: #667085; font-size: 12px; letter-spacing: .06em; margin-bottom: 5px; text-transform: uppercase; }
+.rjh-communication-detail dd { color: #101828; margin: 0; overflow-wrap: anywhere; }
+.rjh-communication-detail .communication-message { background: #f8fafc; line-height: 1.65; padding: 16px; white-space: pre-wrap; }
+.rjh-communication-tabs { border-bottom-color: #d9e1e8; gap: 4px; }
+.rjh-communication-tabs .nav-link { border-radius: 8px 8px 0 0; color: #52606d; font-weight: 600; padding: 12px 20px; }
+.rjh-communication-tabs .nav-link.active { color: #0b5ed7; }

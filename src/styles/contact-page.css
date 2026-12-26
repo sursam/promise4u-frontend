@@ -1,0 +1,43 @@
+.rjh-site.rjh-contact-page .rjh-inner-section{padding:70px 0 85px;background:linear-gradient(180deg,#fff,#f5f9fd)}
+.rjh-site.rjh-contact-page .rjh-contact-layout{gap:32px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start}
+.rjh-site.rjh-contact-page .rjh-contact-layout>div{min-width:0}
+.rjh-site.rjh-contact-page .rjh-contact-details{padding:38px;border-radius:18px;background:linear-gradient(145deg,#05284d,#021e3f);position:relative;overflow:hidden}
+.rjh-site.rjh-contact-page .rjh-contact-details>.rjh-section-kicker{color:#ffad83;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.rjh-site.rjh-contact-page .rjh-contact-details h2{font-size:36px;line-height:1.15;color:#fff;margin:16px 0 18px}
+.rjh-site.rjh-contact-page .rjh-contact-details .rjh-rich-content{font-size:14px;line-height:1.8;color:#cbd9e6}
+.rjh-site.rjh-contact-page .rjh-contact-details ul{margin-top:28px}
+.rjh-site.rjh-contact-page .rjh-contact-details li{gap:16px;padding:19px 0;align-items:center}
+.rjh-site.rjh-contact-page .rjh-contact-details li>svg{width:22px;height:22px;margin:0;color:#ffad83}
+.rjh-site.rjh-contact-page .rjh-contact-details li>div{min-width:0;overflow-wrap:anywhere}
+.rjh-site.rjh-contact-page .rjh-contact-details li span{font-size:10px;color:#9fb6ca;letter-spacing:1.5px;margin-bottom:4px}
+.rjh-site.rjh-contact-page .rjh-contact-details li a,.rjh-site.rjh-contact-page .rjh-contact-details li p{font-size:15px;line-height:1.6}
+.rjh-site.rjh-contact-page .rjh-contact-details a:hover{color:#ffad83}
+.rjh-site.rjh-contact-page .rjh-contact-follow{border-top:1px solid #ffffff2e;padding-top:20px}
+.rjh-site.rjh-contact-page .rjh-contact-follow>p{font-size:12px;color:#cbd9e6;margin-bottom:12px}
+.rjh-site.rjh-contact-page .rjh-contact-socials{display:flex;gap:10px;flex-wrap:wrap}
+.rjh-site.rjh-contact-page .rjh-contact-socials a{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #ffffff50;border-radius:50%;transition:background .2s}
+.rjh-site.rjh-contact-page .rjh-contact-socials a:hover{background:#ffffff15}
+.rjh-site.rjh-contact-page .rjh-contact-socials svg{width:17px;height:17px}
+.rjh-site.rjh-contact-page .rjh-contact-quote{margin-top:26px;padding:18px 20px;background:#ffffff0d;border:1px solid #ffffff20;border-radius:10px}
+.rjh-site.rjh-contact-page .rjh-contact-quote p{font-size:12px;color:#b9cddd;margin-bottom:5px}
+.rjh-site.rjh-contact-page .rjh-contact-quote a{font-size:13px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rjh-site.rjh-contact-page .rjh-contact-quote a span{font-size:20px;color:#ffad83}
+.rjh-site.rjh-contact-page .rjh-contact-form{background:#fff;border-radius:18px;padding:36px;box-shadow:0 12px 40px #021e3f08}
+.rjh-site.rjh-contact-page .rjh-contact-form-heading{margin-bottom:28px}
+.rjh-site.rjh-contact-page .rjh-contact-form-heading>.rjh-section-kicker{font-size:11px;color:#f04b0a;text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.rjh-site.rjh-contact-page .rjh-contact-form-heading h2{font-size:32px;margin:10px 0 12px;color:#021e3f}
+.rjh-site.rjh-contact-page .rjh-contact-form-heading p{font-size:14px;color:#617386;line-height:1.7;margin-bottom:10px}
+.rjh-site.rjh-contact-page .rjh-contact-form-heading small{font-size:12px;color:#617386}
+.rjh-site.rjh-contact-page .rjh-form-grid{gap:22px 18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rjh-site.rjh-contact-page .rjh-form-field label{font-size:13px;font-weight:600}
+.rjh-site.rjh-contact-page .rjh-form-field .form-control{background-color:#fff;border:1px solid #d6e0eb;border-radius:7px;min-height:45px;color:#243e59;font-size:14px;padding:11px 12px;box-shadow:none}
+.rjh-site.rjh-contact-page .rjh-form-field label{display:block;color:#263a55;margin-bottom:8px}
+.rjh-site.rjh-contact-page .rjh-form-field .form-control:focus{border-color:#2c80ae;box-shadow:0 0 0 3px #2c80ae15}
+.rjh-site.rjh-contact-page .rjh-form-field .form-control::placeholder{color:#9ba6b4}
+.rjh-site.rjh-contact-page .rjh-form-field .form-control.is-invalid{border-color:#dc3545;padding-right:36px;background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23dc3545' viewBox='0 0 12 12'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linecap='round' d='M6 3.5v3'/%3e%3ccircle cx='6' cy='8.5' r='.5' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right 12px center;background-size:14px 14px}
+.rjh-site.rjh-contact-page .rjh-form-field textarea.form-control.is-invalid{background-position:right 12px top 14px}
+.rjh-site.rjh-contact-page .rjh-form-field .invalid-feedback{font-size:12px;line-height:1.5;color:#dc3545;margin-top:4px}
+.rjh-site.rjh-contact-page .rjh-form-field textarea{min-height:150px}
+.rjh-site.rjh-contact-page .rjh-contact-form>.rjh-button{font-size:12px;min-height:48px;margin-top:26px}
+@media(max-width:991px){.rjh-site.rjh-contact-page .rjh-contact-layout{grid-template-columns:1fr}.rjh-site.rjh-contact-page .rjh-inner-section{padding:45px 0 60px}}
+@media(max-width:575px){.rjh-site.rjh-contact-page .rjh-contact-details,.rjh-site.rjh-contact-page .rjh-contact-form{padding:26px 22px}.rjh-site.rjh-contact-page .rjh-form-grid{grid-template-columns:1fr}.rjh-site.rjh-contact-page .rjh-contact-details h2{font-size:32px}.rjh-site.rjh-contact-page .rjh-contact-form-heading h2{font-size:28px}.rjh-site.rjh-contact-page .rjh-contact-form>.rjh-button{width:100%}}

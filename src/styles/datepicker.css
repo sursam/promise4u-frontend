@@ -1,0 +1,11 @@
+.bootstrap-date-field { position: relative; }
+.bootstrap-date-field .form-control { padding-right: 44px !important; }
+.bootstrap-date-icon { position: absolute; right: 6px; top: 5px; bottom: 5px; width: 32px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #515b54; }
+.bootstrap-date-icon:hover { background: #edf0f2; }
+.bootstrap-date-icon:focus-visible { outline: 2px solid #354536; }
+.bootstrap-date-icon:disabled { opacity: .5; }
+.bootstrap-date-icon span { font-size: 20px; }
+.datepicker-dropdown { z-index: 1080; }
+.datepicker-picker { border-radius: 12px; box-shadow: 0 8px 28px #17191a24; }
+.datepicker-picker .datepicker-cell.selected { background: #354536; color: #fff; }
+.datepicker-picker .btn { border-radius: 6px; }
