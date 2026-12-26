@@ -1,0 +1,178 @@
+.main-wrapper-content:has(.auth-main-content) {
+  min-height: 100svh;
+  margin: 0;
+  background: #f7f6f3;
+  position: relative;
+  isolation: isolate;
+}
+.main-wrapper-content:has(.auth-main-content)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  z-index: -1;
+  pointer-events: none;
+}
+.main-wrapper-content:has(.auth-main-content) > .main-content {
+  min-height: 100svh;
+  padding: 0 !important;
+  background: transparent;
+  justify-content: center;
+}
+.auth-main-content {
+  width: 100%;
+  max-width: none !important;
+  min-height: 100svh;
+  padding: 0 !important;
+  margin: auto !important;
+}
+.auth-main-content > .row { margin: 0; }
+.auth-main-content {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+}
+.auth-main-content::before {
+  content: '';
+  position: absolute;
+  inset: 0 48% 0 0;
+  background: #e4ece3 var(--auth-artwork, none) 50% 42% / cover no-repeat;
+}
+.auth-sign-in {
+  --auth-artwork: url('/branding/auth/sign-in.webp');
+  --auth-mobile-artwork-position: 32%;
+}
+.auth-forgot-password {
+  --auth-artwork: url('/branding/auth/password-recovery.webp');
+  --auth-mobile-artwork-position: 24%;
+}
+:is(.auth-sign-in, .auth-forgot-password)::before {
+  background-image: linear-gradient(rgba(74, 66, 141, .28), rgba(74, 66, 141, .28)), var(--auth-artwork);
+}
+.auth-main-content > .row > div { padding: 0; }
+.auth-main-content::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 0H96C106 30 83 65 98 100H0Z'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.auth-main-content .min-vw-25 {
+  min-width: 0 !important;
+  position: relative;
+  z-index: 1;
+  width: 50%;
+  margin-left: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: none !important;
+  padding: 48px 32px;
+  align-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.auth-main-content .min-vw-25 { isolation: isolate; }
+.auth-main-content .min-vw-25::before,
+.auth-main-content .min-vw-25::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: #e5ddfa;
+  border: 1px solid #d9cef3;
+  box-shadow: 0 12px 32px rgba(110, 87, 169, .12);
+}
+.auth-main-content .min-vw-25::before {
+  width: 180px;
+  height: 180px;
+  top: 5%;
+  right: -50px;
+  animation: auth-bubble-float 9s ease-in-out -2s infinite;
+  box-shadow: 0 12px 32px rgba(110, 87, 169, .12),
+    -240px -55px 0 -65px #dceaf9,
+    -170px 95px 0 -75px #f9e7bd;
+}
+.auth-main-content .min-vw-25::after {
+  width: 110px;
+  height: 110px;
+  bottom: 5%;
+  left: 24px;
+  animation: auth-bubble-drift 12s ease-in-out -5s infinite;
+  background: #d4efe5;
+  border-color: #c2e4d7;
+  box-shadow: 0 12px 32px rgba(64, 130, 105, .1),
+    210px 35px 0 -30px #f7dccc,
+    320px -65px 0 -35px #e5ddfa,
+    -50px -155px 0 -32px #f5dce8;
+}
+@keyframes auth-bubble-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-12px, 20px, 0); }
+}
+@keyframes auth-bubble-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(14px, -18px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-main-content .min-vw-25::before,
+  .auth-main-content .min-vw-25::after {
+    animation: none;
+  }
+}
+.auth-main-content .min-vw-25 > * { width: 100%; max-width: 440px; }
+.auth-main-content .auth-panel-logo { display: inline-block; width: min(100%, 260px); height: auto; }
+.main-content .auth-main-content .card.bg-white {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.auth-main-content .card-body { padding: 0 !important; }
+.auth-main-content :is(h1, h3) { font-size: 24px !important; line-height: 1.25; color: #302d4c; text-align: center; }
+.auth-main-content p { color: #66766e; font-size: 14px !important; line-height: 1.6; text-align: center; }
+.auth-main-content .client-form-page-card { padding: 0; border: 0; background: transparent; box-shadow: none; }
+.auth-main-content .label { display: block; font-size: 13px; font-weight: 600; color: #344b40 !important; margin-bottom: 8px; }
+.auth-main-content .form-control {
+  min-height: 48px;
+  height: auto;
+  background: #fff;
+  border-color: #d3ded6;
+  border-radius: 10px;
+  color: #243e31;
+  font-size: 14px;
+}
+.auth-main-content .form-control:focus { border-color: #7770b8; box-shadow: 0 0 0 3px #7770b81f; }
+.auth-main-content .input-group { flex-wrap: nowrap; }
+.auth-main-content .input-group .form-control { min-width: 0; border-radius: 10px 0 0 10px; }
+.auth-main-content .password-toggle {
+  width: 46px;
+  flex: 0 0 46px;
+  justify-content: center;
+  border: 1px solid #d3ded6;
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+  background: #fff;
+  color: #526e5e;
+  cursor: pointer;
+}
+.auth-main-content .form-check-label { color: #526358; font-size: 13px; }
+.auth-main-content .form-check-input:checked { background: #423c96; border-color: #423c96; }
+.main-content .auth-main-content a.text-primary { color: #5149a8 !important; font-size: 13px; }
+.main-content .auth-main-content .btn.btn-primary.btn-orange {
+  min-height: 48px;
+}
+.auth-main-content :is(a, .password-toggle):focus-visible { outline: 2px solid #5149a8; outline-offset: 3px; }
+.auth-main-content .invalid-feedback { white-space: normal; }
+@media (max-width: 767px) {
+  .auth-main-content { padding-top: 180px !important; }
+  .auth-main-content::before { inset: 0 0 auto; height: 180px; mask-image: none; background-position: 50% var(--auth-mobile-artwork-position, 42%); }
+  .main-wrapper-content:has(.auth-main-content) > .main-content { padding: 0 !important; }
+  .auth-main-content .min-vw-25 { width: 100%; min-height: calc(100svh - 180px); padding: 32px max(24px, calc((100% - 440px) / 2)); border-radius: 0; }
+  .auth-main-content :is(h1, h3) { font-size: 24px !important; }
+}

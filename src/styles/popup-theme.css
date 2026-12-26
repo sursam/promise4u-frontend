@@ -1,0 +1,98 @@
+/* Shared light popup theme, including when the surrounding admin uses dark mode. */
+.required-mark { color: #dc3545; font-weight: 700; margin-left: 2px; }
+body .modal,
+body .swal2-popup,
+body .react-confirm-alert-body {
+  color-scheme: light;
+  --bs-body-color: #202735;
+  --bs-body-bg: #fff;
+  --bs-modal-bg: #fff;
+  --bs-secondary-color: #64748b;
+}
+body .modal .modal-content,
+body .swal2-popup,
+body .react-confirm-alert-body {
+  position: relative;
+  overflow: hidden;
+  background: #fff !important;
+  color: #202735 !important;
+  border: 1px solid #e1e6ed !important;
+  border-radius: 24px !important;
+  box-shadow: 0 24px 70px #17203326 !important;
+}
+body .modal .modal-content::before,
+body .swal2-popup::before,
+body .react-confirm-alert-body::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, #f9666a, #ff9f43);
+  pointer-events: none;
+  z-index: 1;
+}
+body .modal .modal-header {
+  padding: 30px 28px 0;
+  align-items: flex-start;
+  background: #fff !important;
+  border-bottom: 0 !important;
+}
+body .modal .modal-body { padding: 26px 28px; background: #fff !important; color: #202735 !important; }
+body .modal .modal-footer { padding: 0 28px 28px; gap: 8px; background: #fff !important; border-top: 0 !important; }
+body .modal .modal-title,
+body .swal2-popup .swal2-title,
+body .react-confirm-alert-body h1 { color: #111827 !important; font-size: 22px; font-weight: 600; line-height: 1.35; }
+body .modal .add-user-title-wrap { display: flex; align-items: center; gap: 14px; min-width: 0; }
+body .modal .add-user-icon {
+  width: 46px; height: 46px; flex: 0 0 46px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #f9666a, #ff9f43); color: #fff;
+  box-shadow: 0 12px 26px #f9666a40;
+}
+body .modal .popup-description { margin: 5px 0 0; color: #64748b !important; font-size: 14px; line-height: 1.5; }
+body .modal .btn-close { flex-shrink: 0; margin-top: 2px; border-radius: 50%; background-color: #f8fafc; opacity: 1; filter: none !important; }
+body .modal :is(.form-label, .label) { color: #526b80 !important; font-size: 12px; font-weight: 700; margin-bottom: 7px; }
+body .modal :is(.form-check-label, legend, summary) { color: #202735 !important; }
+body .modal .form-check-label { line-height: 1.5; font-size: 13px; }
+body .modal :is(.text-secondary, .form-text) { color: #64748b !important; }
+body .modal :is(.form-control, .form-select),
+body .swal2-popup :is(.swal2-input, .swal2-textarea) {
+  min-height: 42px; border: 1px solid #dddde0 !important; border-radius: 12px;
+  background-color: #fff !important; color: #202735 !important; font-size: 13px;
+}
+body .modal .form-control::placeholder { color: #94a3b8 !important; }
+body .modal :is(.form-control, .form-select):focus,
+body .swal2-popup :is(.swal2-input, .swal2-textarea):focus { border-color: #85964e !important; box-shadow: 0 0 0 3px #c2de644d !important; }
+body .modal .form-control:read-only:not([type='date']) { background-color: #f8fafc !important; }
+body .modal fieldset { min-width: 0; }
+body .modal .table { --bs-table-bg: #fff; --bs-table-color: #202735; color: #202735 !important; }
+body .modal .modal-footer .btn,
+body .swal2-popup .swal2-actions button,
+body .react-confirm-alert-button-group button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 38px; padding: 8px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 600;
+}
+body .modal .modal-footer :is(.btn-primary, .btn-orange, button[type='submit']),
+body .swal2-popup .swal2-confirm {
+  background: linear-gradient(110deg, #ff604e, #ffa337) !important;
+  border: 1px solid #ff8b49 !important; color: #fff !important;
+  box-shadow: 0 5px 14px #f45b402e;
+}
+body .modal .modal-footer :is(.btn-light, .menu-modal-cancel),
+body .swal2-popup .swal2-cancel,
+body .react-confirm-alert-button-group button {
+  background: #fff !important; color: #2389ad !important; border: 1px solid #6cb3cc !important;
+}
+body .modal .modal-footer .btn:hover:not(:disabled),
+body .swal2-popup .swal2-actions button:hover { filter: brightness(.97); }
+body .modal .btn:focus-visible,
+body .swal2-popup button:focus-visible { outline: 3px solid #c2de64; outline-offset: 3px; }
+body .swal2-popup .swal2-html-container { color: #526174 !important; }
+body .swal2-container { z-index: 2000; }
+@media (max-width: 575px) {
+  body .modal .modal-header { padding: 26px 20px 0; }
+  body .modal .modal-body { padding: 22px 20px; }
+  body .modal .modal-footer { padding: 0 20px 22px; }
+  body .modal .modal-title { font-size: 19px; }
+}

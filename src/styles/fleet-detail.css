@@ -1,0 +1,21 @@
+.rjh-site .rjh-capability-breadcrumb{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#617386;margin-bottom:30px}
+.rjh-site .rjh-capability-breadcrumb a{color:#163959}
+.rjh-site .rjh-capability-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start}
+.rjh-site .rjh-capability-content{padding:34px;border:1px solid #e0eaf3;border-radius:14px;min-width:0}
+.rjh-site .rjh-capability-heading{display:flex;align-items:center;gap:22px;margin-bottom:26px;padding-bottom:24px;border-bottom:1px solid #e0eaf3}
+.rjh-site .rjh-capability-heading>img,.rjh-site .rjh-capability-heading>.rjh-image-fallback{width:72px;height:72px;object-fit:contain;flex-shrink:0}
+.rjh-site .rjh-capability-kicker{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#f04b0a;font-weight:600}
+.rjh-site .rjh-capability-heading h2{font-size:32px;margin:8px 0 0}
+.rjh-site .rjh-capability-content .rjh-rich-content{overflow-wrap:anywhere;font-size:16px}
+.rjh-site .rjh-capability-back{display:inline-flex;align-items:center;gap:12px;margin-top:32px;font-size:13px;color:#163959}
+.rjh-site .rjh-capability-enquiry{padding:30px;border-radius:14px;background:#05284d;color:#fff}
+.rjh-site .rjh-capability-enquiry .rjh-capability-kicker{color:#ffad83}
+.rjh-site .rjh-capability-enquiry h2{font-size:30px;color:#fff;margin:16px 0}
+.rjh-site .rjh-capability-enquiry p{font-size:14px;color:#cbd9e6;line-height:1.8;margin-bottom:24px}
+.rjh-site .rjh-capability-enquiry .rjh-button{font-size:12px;gap:18px;min-height:46px;padding:12px 22px}
+.rjh-site .rjh-capability-rate{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;font-size:12px;margin-top:22px}
+@media(max-width:991px){.rjh-site .rjh-capability-layout{grid-template-columns:1fr}.rjh-site .rjh-capability-enquiry{max-width:none}}
+@media(max-width:575px){.rjh-site .rjh-capability-content{padding:24px 20px}.rjh-site .rjh-capability-heading{gap:16px;align-items:flex-start}.rjh-site .rjh-capability-heading h2{font-size:26px}.rjh-site .rjh-capability-heading>img{width:56px;height:56px}}
+
+.rjh-site .rjh-capability-enquiry .rjh-button { gap: 14px; }
+.rjh-site .rjh-capability-enquiry .rjh-button svg, .rjh-site .rjh-capability-rate svg { display: block; width: 18px; height: 18px; flex-shrink: 0; }
