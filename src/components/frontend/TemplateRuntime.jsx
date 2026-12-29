@@ -33,17 +33,10 @@ function loadScript(path) {
 
 export default function TemplateRuntime() {
   useEffect(() => {
-    const finish = () => {
-      window.setTimeout(() => {
-        const loader = document.querySelector('.careold-site .preloader');
-        if (loader) loader.hidden = true;
-      }, 500);
-    };
     // Public navigation uses document links, so the original jQuery DOM mutations are
     // initialised once per page and never receive a React reconciliation pass.
     loaded ||= scripts.reduce((previous, script) => previous.then(() => loadScript(script)), Promise.resolve());
-    loaded.then(finish, () => { document.body.classList.add('careold-script-unavailable'); finish(); });
-    const fallback = setTimeout(finish, 2500);
+    loaded.catch(() => { document.body.classList.add('careold-script-unavailable'); });
     const dismiss = (event) => {
       if (event.key !== 'Escape') return;
       document.querySelector('.mobile-nav__wrapper.expanded .mobile-nav__close')?.click();
@@ -51,7 +44,6 @@ export default function TemplateRuntime() {
     };
     document.addEventListener('keydown', dismiss);
     return () => {
-      clearTimeout(fallback);
       document.removeEventListener('keydown', dismiss);
     };
   }, []);

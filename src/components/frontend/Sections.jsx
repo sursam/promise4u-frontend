@@ -2,11 +2,25 @@ import { optionalApi } from '@/lib/public-api';
 import { articleCard, photo, plainText, renderTemplate, templateImages } from './careold-content';
 import { articlesItem } from './careold-templates';
 
-export async function PageHeader({ title, banner, parent, breadcrumb = title }) {
-  const { siteSettings } = await optionalApi('settings/site-settings', {});
-  const image = photo(banner || siteSettings?.pages?.defaultBanner, templateImages + 'backgrounds/page-header-bg-1-1.jpg');
+const pageBanners = new Map([
+  ['about-us', '/promise4u/images/about.webp'],
+  ['services', '/promise4u/images/service-5.webp'],
+  ['care-plans', '/promise4u/images/service-7.webp'],
+  ['faq', templateImages + 'resources/service-d-1.jpg'],
+  ['contact-us', '/branding/auth/password-recovery.webp'],
+  ['locations', templateImages + 'resources/why-choose-1-1.jpg'],
+  ['reviews', templateImages + 'resources/about-1-1.jpg'],
+  ['articles', templateImages + 'blog/blog-details-1.jpg'],
+]);
+
+export async function PageHeader({ title, banner, pageKey, contextualBanner, parent, breadcrumb = title }) {
+  const custom = photo(banner);
+  const contextual = photo(contextualBanner, pageBanners.get(pageKey) || '');
+  const { siteSettings } = custom || contextual ? {} : await optionalApi('settings/site-settings', {});
+  const fallback = templateImages + 'backgrounds/page-header-bg-1-1.jpg';
+  const image = custom || contextual || photo(siteSettings?.pages?.defaultBanner, fallback);
   return <section className="page-header">
-    <div className="page-header__bg" style={{ backgroundImage: 'url(' + JSON.stringify(image) + ')' }} />
+    <div className={'page-header__bg' + (!custom && contextual ? ' p4-contextual-banner' : '')} style={{ backgroundImage: 'url(' + JSON.stringify(image) + ')' }} />
     <div className="page-header__shape" />
     <div className="container">
       <h1 className="page-header__title bw-split-in-right">{title}</h1>

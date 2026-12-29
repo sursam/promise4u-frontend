@@ -24,7 +24,7 @@ export default async function ServiceDetail({ params }) {
   const featureImage = photo(service.featureImage, templateImages + 'resources/service-d-2.jpg');
 
   return <>
-    <PageHeader title={service.title} banner={service.serviceBanner} parent={{ title: 'Services', href: '/services' }} breadcrumb="Service Details" />
+    <PageHeader title={service.title} banner={service.serviceBanner} contextualBanner={featureImage} parent={{ title: 'Services', href: '/services' }} breadcrumb="Service Details" />
     <section className="service-details">
       <div className="service-details__bg" style={{ backgroundImage: 'url(' + templateImages + 'shapes/service-details-bg.jpg)' }} />
       <div className="container">

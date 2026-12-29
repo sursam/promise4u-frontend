@@ -49,11 +49,10 @@ async function PageContent({ slug, page, searchParams, articles, isGuide }) {
     const general = faqs.filter(item => !item.serviceId);
     return <section className="faq-page">
       <div className="faq-page__bg" style={{ backgroundImage: `url(${templateImages}shapes/faq-bg.jpg)` }} />
-      <div className="container wow fadeInUp"><div className="row align-items-center gy-3">
-        <div className="col-lg-8"><Heading>{page.heading || page.title}</Heading><RichText html={page.description} className="faq-page__text" /></div>
-        <div className="col-lg-4"><div className="faq-page__btn"><TemplateButton href="/contact-us">Contact</TemplateButton></div></div>
-      </div>
-      {general.length ? <FAQList faqs={general} /> : <p>Contact us with your questions about care.</p>}
+      <div className="container wow fadeInUp">
+        <Heading>{page.heading || page.title}</Heading>
+        <RichText html={page.description} className="faq-page__text" />
+        {general.length ? <FAQList faqs={general} /> : <p>Contact us with your questions about care.</p>}
       </div>
     </section>;
   }
@@ -157,7 +156,8 @@ export default async function CmsPage({ params, searchParams }) {
   const [page, articles] = await Promise.all([publicPage(slug), publicArticles()]);
   const isGuide = articles.some(item => item.slug === slug);
   return <>
-    <PageHeader title={page.title} banner={page.fields.care_page_banner}
+    <PageHeader title={page.title} banner={page.fields.care_page_banner} pageKey={slug}
+      contextualBanner={isGuide ? page.featureImage : undefined}
       parent={isGuide ? { title: 'Care Guides', href: '/articles' } : undefined}
       breadcrumb={isGuide ? 'Guide Details' : undefined} />
     <PageContent slug={slug} page={page} searchParams={searchParams} articles={articles} isGuide={isGuide} />

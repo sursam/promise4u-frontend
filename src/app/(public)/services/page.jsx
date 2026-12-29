@@ -12,7 +12,7 @@ export default async function Services() {
     optionalApi('services?status=active&sortBy=createdAt&sortOrder=asc&limit=100', { services: [] }),
   ]);
   return <>
-    <PageHeader title={page.title} banner={page.fields.care_page_banner} />
+    <PageHeader title={page.title} banner={page.fields.care_page_banner} pageKey="services" />
     <section className="service-two service-two--page">
       <div className="service-two__bg" style={{ backgroundImage: `url(${templateImages}shapes/service-bg-2.jpg)` }} />
       <div className="container">

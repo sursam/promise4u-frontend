@@ -33,15 +33,14 @@ export default async function PublicLayout({ children }) {
     <a className="p4-template-skip" href="#main-content">Skip to main content</a>
     <div className="custom-cursor__cursor" aria-hidden="true" />
     <div className="custom-cursor__cursor-two" aria-hidden="true" />
-    <div className="preloader" aria-hidden="true"><div className="preloader__image" style={{ backgroundImage: `url(${templateAssets}images/loader.png)` }} /></div>
-    <noscript><style>{'.careold-site .preloader { display: none } .careold-site .owl-carousel { display: block }'}</style></noscript>
+    <noscript><style>{'.careold-site .owl-carousel { display: block }'}</style></noscript>
     <div className="page-wrapper">
       <SiteHeader header={siteSettings?.header} menus={menus} socials={socialSettings} fields={fields} />
       <main id="main-content">{children}</main>
       <SiteFooter footer={siteSettings?.footer} menus={menus} socials={socialSettings} fields={fields} articles={articles} />
     </div>
     <TemplateOverlays header={siteSettings?.header} socials={socialSettings} />
-    <div className="promise4u careold-chat-host"><CareChatbot /></div>
+    {/* <div className="promise4u careold-chat-host"><CareChatbot /></div> */}
     <TemplateRuntime />
   </div>;
 }

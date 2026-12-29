@@ -3510,7 +3510,7 @@ h6 {
 .main-header__inner {
   display: flex;
   align-items: center;
-  background-color: #c4eee4;
+  background-color: #012f2c;
   border-radius: 5px;
   position: relative;
 }
@@ -3626,7 +3626,7 @@ h6 {
   justify-content: center;
 }
 .main-header__info a {
-  color: var(--careold-black, #0e0b06);
+  color: var(--careold-white, #fff);
   font-weight: 700;
   font-size: 20px;
   font-family: var(--careold-heading-font, "Urbanist", sans-serif);
@@ -3905,7 +3905,7 @@ h6 {
   font-size: 16px;
   display: flex;
   align-items: center;
-  color: var(--careold-black, #0e0b06);
+  color: var(--careold-white, #fff);
   font-weight: 500;
   text-transform: capitalize;
   position: relative;
