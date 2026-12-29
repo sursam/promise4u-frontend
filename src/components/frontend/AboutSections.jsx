@@ -100,7 +100,7 @@ function AboutFeedback({ fields, testimonials, faqs }) {
         {entries.map((item, index) => {
           const rating = Math.max(0, Math.min(5, Math.floor(Number(item.rating) || 0)));
           return <div className="item" key={item.id}>
-            <article className="testimonials-card-two wow fadeInUp" data-wow-duration="1500ms" data-wow-delay={index * 100 + 'ms'}>
+            <article className={'testimonials-card-two wow fadeInUp' + (fromFamilies ? '' : ' p4-about-faq-card')} data-wow-duration="1500ms" data-wow-delay={index * 100 + 'ms'}>
               <div className="testimonials-card-two__bg" style={background('testi-card-bg-2-1.jpg')} />
               <div className="testimonials-card-two__top">
                 <div className="testimonials-card-two__quote"><i className="icon-quote" aria-hidden="true" /></div>
@@ -109,9 +109,14 @@ function AboutFeedback({ fields, testimonials, faqs }) {
                 </div>}
               </div>
               {fromFamilies
-                ? <p className="testimonials-card-two__content">{item.shortDescription}</p>
-                : <RichText className="testimonials-card-two__content" html={item.answer} />}
-              <h3 className="testimonials-card-two__name">{fromFamilies ? item.name : item.question}</h3>
+                ? <>
+                  <p className="testimonials-card-two__content">{item.shortDescription}</p>
+                  <h3 className="testimonials-card-two__name">{item.name}</h3>
+                </>
+                : <>
+                  <h3 className="testimonials-card-two__name">{item.question}</h3>
+                  <RichText className="testimonials-card-two__content" html={item.answer} />
+                </>}
               <div className="testimonials-card-two__image"><img src={assets + '/icon.png'} alt="" loading="lazy" /></div>
             </article>
           </div>;

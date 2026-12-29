@@ -46,7 +46,7 @@ export default function SiteHeader({ header, menus, socials, fields }) {
     </div>
     <header className="main-header sticky-header sticky-header--normal">
       <div className="container-fluid"><div className="main-header__inner">
-        <div className="main-header__logo"><a href="/"><img src={logo} width="185" alt={header?.siteLogoAlt || 'Promise4u Elder Care'} /></a></div>
+        <div className="main-header__logo"><a href="/"><img src={logo} width="232" alt={header?.siteLogoAlt || 'Promise4u Elder Care'} /></a></div>
         <nav className="main-header__nav main-menu" aria-label="Main navigation"><MenuItems menus={menus ?? defaultNav} /></nav>
         <div className="main-header__right">
           <button className="mobile-nav__btn mobile-nav__toggler p4-template-icon-button" type="button" aria-label="Open navigation"><span /><span /><span /></button>

@@ -31,7 +31,7 @@ export default async function Contact({ searchParams }) {
   const map = getMapEmbedUrl(fields.care_contact_map_url);
   const illustration = photo(fields.care_contact_illustration, templateImages + 'shapes/contact-2-1.png');
   return <>
-    <PageHeader title={page.title} banner={fields.care_page_banner} breadcrumb="Contact" />
+    <PageHeader title={page.title} banner={fields.care_page_banner} pageKey="contact-us" breadcrumb="Contact" />
     <section className="contact-one">
       <div className="container"><div className="row gutter-y-30">
         <div className="col-lg-5"><div className="contact-one__content">
