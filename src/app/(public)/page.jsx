@@ -5,7 +5,7 @@ import { publicArticles } from '@/components/frontend/careold-content';
 export async function generateMetadata() {
   const page = await publicPage('home');
   const metadata = pageMetadata(page);
-  return { ...metadata, title: page.metaTitle ? metadata.title : { absolute: 'Promise4u Elder Care' } };
+  return { ...metadata, title: page.metaTitle ? metadata.title : { absolute: 'Promise4u Care Services Pvt Ltd' } };
 }
 
 export default async function Home() {

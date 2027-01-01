@@ -18,7 +18,7 @@ export default async function Services() {
       <div className="container">
         <Heading center>{page.heading || page.title}</Heading>
         <RichText html={page.description} className="text-center p4-content-intro" />
-        <ServicesGrid services={services} />
+        <ServicesGrid services={services.filter(service => !service.details?.supplementary)} />
       </div>
     </section>
   </>;

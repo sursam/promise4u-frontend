@@ -9,7 +9,7 @@ import { usePermissions } from "@/hooks/usePermissions";
 import { getErrorMessage } from "@/services/pages";
 import { getPlan, listPlans, savePlan, type PlanFields } from "@/services/plans";
 
-const blank: PlanFields = { title: "", price: "", period: "", points: "", href: "", sortOrder: 0, status: "active" };
+const blank: PlanFields = { title: "", price: "", period: "", quarterlyPrice: "", halfYearlyPrice: "", yearlyPrice: "", careLevel: "", summary: "", points: "", href: "", sortOrder: 0, status: "active" };
 
 export default function PlanForm({ planId }: { planId?: string }) {
   const router = useRouter();
@@ -23,8 +23,8 @@ export default function PlanForm({ planId }: { planId?: string }) {
   useEffect(() => {
     setLoading(true);
     setLoadError("");
-    const request = planId ? getPlan(planId).then(({ id, title, price, period, points, href, sortOrder, status }) =>
-      ({ title, price, period, points, href, sortOrder, status })) :
+    const request = planId ? getPlan(planId).then(({ id, title, price, period, quarterlyPrice, halfYearlyPrice, yearlyPrice, careLevel, summary, points, href, sortOrder, status }) =>
+      ({ title, price, period, quarterlyPrice, halfYearlyPrice, yearlyPrice, careLevel, summary, points, href, sortOrder, status })) :
       listPlans().then(plans => ({ ...blank, sortOrder: Math.max(-1, ...plans.map(plan => plan.sortOrder)) + 1 }));
     request.then(setValues).catch(error => setLoadError(getErrorMessage(error, "Could not load plan.")))
       .finally(() => setLoading(false));
@@ -67,15 +67,28 @@ export default function PlanForm({ planId }: { planId?: string }) {
                 <option value="active">Active</option><option value="inactive">Inactive</option>
               </Form.Select><Form.Text>Only active plans appear on the website.</Form.Text>
             </Form.Group></Col>
-            <Col md={4}><Form.Group controlId="plan-price"><Form.Label>Price (INR)</Form.Label>
+            <Col md={4}><Form.Group controlId="plan-price"><Form.Label>Single-period price (INR)</Form.Label>
               <Form.Control maxLength={80} value={values.price} onChange={event => change("price", event.target.value)} />
-              <Form.Text>Enter an amount in rupees or leave it blank to show Enquire.</Form.Text>
+              <Form.Text>Used for plans with one billing period.</Form.Text>
             </Form.Group></Col>
             <Col md={4}><Form.Group controlId="plan-period"><Form.Label>Billing Period</Form.Label>
               <Form.Control maxLength={80} placeholder="Monthly" value={values.period} onChange={event => change("period", event.target.value)} />
             </Form.Group></Col>
+            {([["quarterlyPrice", "Quarterly"], ["halfYearlyPrice", "Half-yearly"], ["yearlyPrice", "Yearly"]] as const).map(([key, label]) =>
+              <Col md={4} key={key}><Form.Group controlId={key}>
+                <Form.Label>{label} price (INR)</Form.Label>
+                <Form.Control value={values[key] || ""} inputMode="decimal" pattern="[0-9]{1,9}([.][0-9]{1,2})?" maxLength={12}
+                  onChange={event => change(key, event.target.value)} />
+              </Form.Group></Col>
+            )}
             <Col md={4}><Form.Group controlId="plan-order"><Form.Label>Display Order</Form.Label>
               <Form.Control required type="number" step={1} min={0} value={Number.isNaN(values.sortOrder) ? "" : values.sortOrder} onChange={event => change("sortOrder", Number(event.target.value || NaN))} />
+            </Form.Group></Col>
+            <Col md={5}><Form.Group controlId="plan-care-level"><Form.Label>Care level</Form.Label>
+              <Form.Control maxLength={100} value={values.careLevel || ""} onChange={event => change("careLevel", event.target.value)} />
+            </Form.Group></Col>
+            <Col md={7}><Form.Group controlId="plan-summary"><Form.Label>Plan summary</Form.Label>
+              <Form.Control maxLength={280} value={values.summary || ""} onChange={event => change("summary", event.target.value)} />
             </Form.Group></Col>
             <Col xs={12}><Form.Group controlId="plan-points"><Form.Label>Inclusions</Form.Label>
               <Form.Control as="textarea" rows={5} maxLength={5000} value={values.points} onChange={event => change("points", event.target.value)} />

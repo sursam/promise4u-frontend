@@ -59,7 +59,7 @@ export default function Page() {
   ] : [];
 
   return <div className={styles.dashboard}>
-    <header className={styles.hero}><div><span className={styles.eyebrow}>PROMISE4U ELDER CARE</span><h1>Website overview</h1><p>Manage website content and follow up on care enquiries.</p></div>
+    <header className={styles.hero}><div><span className={styles.eyebrow}>Promise4u Care Services Pvt Ltd</span><h1>Website overview</h1><p>Manage website content and follow up on care enquiries.</p></div>
       <div className={styles.tools}><label>Activity period<select value={days} onChange={event => setDays(Number(event.target.value))} disabled={loading}>
         <option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option>
       </select></label><button type="button" onClick={() => setRefresh(value => value + 1)} disabled={loading}><RefreshCw size={17} className={loading ? styles.spinning : ''} /> Refresh</button></div>

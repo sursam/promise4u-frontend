@@ -64,12 +64,8 @@ export async function publicArticles() {
 }
 
 export function articleCard(article, button) {
-  const date = new Date(article.publishedAt);
-  const dateLabel = article.publishedAt && Number.isFinite(date.valueOf())
-    ? '<span>' + escapeHtml(date.toLocaleDateString('en-IN', { day: '2-digit', timeZone: 'Asia/Kolkata' })) + '</span>' + escapeHtml(date.toLocaleDateString('en-IN', { month: 'short', timeZone: 'Asia/Kolkata' }))
-    : '';
   return {
-    title: article.title, category: plainText(article.shortDescription) || 'Care Guide', byline: 'Promise4u', date: dateLabel,
+    title: article.title, category: plainText(article.shortDescription) || 'Care Guide', byline: 'Promise4u',
     image: photo(article.featureImage, assets + '/about.webp'), imageAlt: '', href: '/' + encodeURIComponent(article.slug), archive: '/articles', button,
   };
 }

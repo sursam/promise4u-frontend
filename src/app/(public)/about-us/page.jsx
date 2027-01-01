@@ -14,7 +14,7 @@ export default async function About() {
     optionalApi('faqs?status=active&limit=100', { faqs: [] }),
   ]);
   return <>
-    <PageHeader title={page.title} banner={page.fields.care_page_banner} pageKey="about-us" breadcrumb="About" />
+    <PageHeader title={page.title} banner={page.fields.care_page_banner} pageKey="about-us" />
     <AboutSections page={page} partners={partners} testimonials={testimonials} faqs={faqs.filter(faq => !faq.serviceId).slice(0, 6)} />
   </>;
 }

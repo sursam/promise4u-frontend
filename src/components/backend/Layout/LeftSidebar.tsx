@@ -152,7 +152,7 @@ const LeftSidebar = ({ toggleActive }) => {
             className="d-block text-decoration-none position-relative"
           >
             <Image src="/branding/promise4u-transparent.png" className="sidebar-brand-logo"
-              alt="Promise4u Elder Care" width={224} height={83} priority />
+              alt="Promise4u Care Services Pvt Ltd" width={224} height={83} priority />
 
           </Link>
           <button

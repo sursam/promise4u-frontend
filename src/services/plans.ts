@@ -5,7 +5,12 @@ export interface PlanFields {
   title: string;
   price: string;
   period: string;
+  quarterlyPrice: string;
+  halfYearlyPrice: string;
+  yearlyPrice: string;
   points: string;
+  careLevel?: string;
+  summary?: string;
   href: string;
   sortOrder: number;
   status: "active" | "inactive";

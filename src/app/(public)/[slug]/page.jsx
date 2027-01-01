@@ -1,10 +1,13 @@
-import { notFound } from 'next/navigation';
+import AboutCarePage from '@/components/frontend/AboutCarePage';
+import { notFound, redirect } from 'next/navigation';
 import { optionalApi, pageMetadata, publicPage } from '@/lib/public-api';
-import { ArticlesGrid, DetailNavigation, FAQList, Heading, PageHeader, Reviews, RichText, ServicesGrid } from '@/components/frontend/Sections';
+import { ArticlesGrid, DetailNavigation, FAQList, Heading, PageHeader, Reviews, RichText } from '@/components/frontend/Sections';
 import { TemplateButton } from '@/components/frontend/SiteHeader';
 import { arrayField, photo, plainText, publicArticles, safeLink, templateImages } from '@/components/frontend/careold-content';
 
-import { planPrice } from "@/utils/planPrice";
+import MembershipPlans from "@/components/frontend/MembershipPlans";
+
+const aboutCareSlugs = new Set(['promise4u-advantage', 'who-we-care-for']);
 
 const guidePhotos = {
   'blog-1-1.jpg': 'blog-2-1.jpg',
@@ -14,36 +17,75 @@ const guidePhotos = {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+  if (slug === 'how-promise4u-works') redirect('/articles');
   if (slug === 'home') notFound();
   return pageMetadata(await publicPage(slug));
 }
 
-async function Search({ page, params }) {
+function searchWords(value) {
+  return value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
+    .match(/[\p{L}\p{N}]+/gu) || [];
+}
+
+function findResults(items, words, category) {
+  const categoryWords = searchWords(category);
+  const matchesWord = (tokens, word) => tokens.includes(word)
+    || (word.length > 2 && (tokens.includes(word + 's') || (word.endsWith('s') && tokens.includes(word.slice(0, -1)))));
+
+  return items.flatMap(item => {
+    const title = searchWords([plainText(item.title), plainText(item.heading), item.slug].join(' '));
+    const text = searchWords([plainText(item.shortDescription), plainText(item.description)].join(' '));
+    if (!words.length || !words.every(word => [title, categoryWords, text].some(tokens => matchesWord(tokens, word)))) return [];
+    const score = words.filter(word => matchesWord(title, word)).length;
+    return [{ item, score }];
+  }).sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title)).map(({ item }) => item);
+}
+
+function SearchResults({ title, items, basePath }) {
+  if (!items.length) return null;
+  return <div className="p4-search-results">
+    <h3>{title}</h3>
+    <ul role="list">{items.map(item => <li key={item.slug}>
+      <a href={basePath + encodeURIComponent(item.slug)}>
+        <strong>{plainText(item.title)}</strong>
+        <i className="icon-up-right-arrow" aria-hidden="true" />
+        {item.shortDescription && <span>{plainText(item.shortDescription)}</span>}
+      </a>
+    </li>)}</ul>
+  </div>;
+}
+
+async function Search({ page, params, articles }) {
   const { q } = await params;
-  const query = typeof q === 'string' ? q.trim().slice(0, 100) : '';
-  const [articles, { services }] = await Promise.all([
-    publicArticles(),
-    query ? optionalApi('services?status=active&limit=100', { services: [] }) : { services: [] },
-  ]);
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const matches = item => words.every(word => (item.title + ' ' + plainText(item.shortDescription) + ' ' + plainText(item.description)).toLowerCase().includes(word));
-  const serviceResults = services.filter(matches);
-  const guides = articles.filter(matches);
+  const input = Array.isArray(q) ? q[0] : q;
+  const query = typeof input === 'string' ? input.trim().slice(0, 100) : '';
+  const words = searchWords(query);
+  const category = words.join(' ');
+  const guidesOnly = /^(care )?guides?$/.test(category);
+  const servicesOnly = /^services?$/.test(category);
+  const data = words.length && !guidesOnly ? await optionalApi('services?status=active&limit=100', null) : { services: [] };
+  const services = guidesOnly ? [] : findResults(data?.services ?? [], words, 'services');
+  const guides = servicesOnly ? [] : findResults(articles, words, 'care guides');
+  const count = services.length + guides.length;
+
   return <section className="p4-inner-section"><div className="container">
     <Heading>{page.heading || page.title}</Heading><RichText html={page.description} />
     <form action="/search" method="get" className="form-one p4-search-form" role="search">
       <div className="form-one__control"><label htmlFor="care-search" className="p4-screen-reader">Search services and guides</label><input id="care-search" type="search" name="q" defaultValue={query} placeholder="Search services and guides" maxLength={100} required /></div>
       <button className="careold-btn" type="submit"><i aria-hidden="true">Search</i><span>Search</span></button>
     </form>
-    {query && (serviceResults.length || guides.length ? <>
-      {!!serviceResults.length && <div className="p4-content-intro"><h3>Services</h3><ServicesGrid services={serviceResults} /></div>}
-      {!!guides.length && <div className="p4-content-intro"><h3>Care Guides</h3><ArticlesGrid articles={guides} /></div>}
-    </> : <p>No matching services or guides.</p>)}
+    {query && <div className="p4-search-results-wrap">
+      {(count > 0 || data) && <p>{count ? count + (count === 1 ? ' result' : ' results') + ' for “' + query + '”' : 'No matching services or guides for “' + query + '”.'}</p>}
+      {!data && <p>Service search is temporarily unavailable. <a href="/services">Browse all services</a>.</p>}
+      <SearchResults title="Services" items={services} basePath="/services/" />
+      <SearchResults title="How Promise4u Works" items={guides} basePath="/" />
+    </div>}
   </div></section>;
 }
 
 async function PageContent({ slug, page, searchParams, articles, isGuide }) {
   const fields = page.fields;
+  if (aboutCareSlugs.has(slug) || slug === 'partner-with-us') return <AboutCarePage page={page} />;
   if (slug === 'faq') {
     const { faqs } = await optionalApi('faqs?status=active&limit=100', { faqs: [] });
     const general = faqs.filter(item => !item.serviceId);
@@ -61,15 +103,12 @@ async function PageContent({ slug, page, searchParams, articles, isGuide }) {
     return <><section className="package-page"><div className="container">
       <Heading center label={fields.care_plans_label}>{page.heading || page.title}</Heading>
       <RichText html={page.description} className="text-center p4-content-intro" />
-      <div className="row gutter-y-30">{arrayField(fields, 'care_plan_cards').map((plan, index) =>
-        <div className="col-md-6 col-lg-4 wow fadeInUp" key={index} data-wow-delay={index % 3 * 100 + 'ms'}><article className="package-card">
-          <div className="package-card__price">{planPrice(plan.price)}</div>
-          <h3 className="package-card__title">{plan.title}</h3><div className="package-card__period">{plan.period}</div>
-          <div className="package-card__border" />
-          <ul className="package-card__list">{String(plan.points || '').split(/\r?\n/).filter(Boolean).map((point, j) => <li key={j}><i className="fas fa-check" aria-hidden="true" />{point}</li>)}</ul>
-          <TemplateButton href={safeLink(plan.href, '/contact-us')}>{fields.care_plans_button || 'Explore Plan'}</TemplateButton>
-        </article></div>
-      )}</div>
+      <MembershipPlans plans={arrayField(fields, 'care_plan_cards').map(plan => ({
+        ...plan,
+        anchor: 'plan-' + plan.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+        href: safeLink(plan.href, '/contact-us'),
+      }))} button={fields.care_plans_button || 'Explore Plan'} />
+      <RichText html={fields.care_plans_terms} className="p4-membership-terms" />
     </div></section>
     {fields.care_plans_support_heading && <section className="cta-two p4-plan-support">
       <div className="container">
@@ -112,10 +151,10 @@ async function PageContent({ slug, page, searchParams, articles, isGuide }) {
   if (slug === 'articles') {
     return <section className="blog-one"><div className="container">
       <Heading center>{page.heading || page.title}</Heading><RichText html={page.description} className="text-center p4-content-intro" />
-      {articles.length ? <ArticlesGrid articles={articles} /> : <p>Care guides will appear here when published.</p>}
+      {articles.length ? <ArticlesGrid articles={articles} /> : <p>Care steps will appear here when published.</p>}
     </div></section>;
   }
-  if (slug === 'search') return <Search page={page} params={searchParams} />;
+  if (slug === 'search') return <Search page={page} params={searchParams} articles={articles} />;
   if (isGuide) {
     const blogImages = templateImages + 'blog/';
     const original = photo(page.featureImage);
@@ -132,12 +171,12 @@ async function PageContent({ slug, page, searchParams, articles, isGuide }) {
             {category && <div className="blog-details__cate"><span>{category}</span></div>}
             <h2 className="service-details__title">{page.heading || page.title}</h2>
             <RichText html={page.description} className="service-details__text" />
-            <TemplateButton href="/articles">View All Guides</TemplateButton>
+            <TemplateButton href="/articles">View All Steps</TemplateButton>
           </article>
         </div>
         <div className="col-lg-4 order-lg-1">
           <aside className="service-sidebar">
-            <DetailNavigation title="Care Guides" items={articles} currentSlug={slug} />
+            <DetailNavigation title="How Promise4u Works" items={articles} currentSlug={slug} />
           </aside>
         </div>
       </div></div>
@@ -152,14 +191,13 @@ async function PageContent({ slug, page, searchParams, articles, isGuide }) {
 
 export default async function CmsPage({ params, searchParams }) {
   const { slug } = await params;
+  if (slug === 'how-promise4u-works') redirect('/articles');
   if (slug === 'home') notFound();
   const [page, articles] = await Promise.all([publicPage(slug), publicArticles()]);
   const isGuide = articles.some(item => item.slug === slug);
   return <>
     <PageHeader title={page.title} banner={page.fields.care_page_banner} pageKey={slug}
-      contextualBanner={isGuide ? page.featureImage : undefined}
-      parent={isGuide ? { title: 'Care Guides', href: '/articles' } : undefined}
-      breadcrumb={isGuide ? 'Guide Details' : undefined} />
+      contextualBanner={isGuide || aboutCareSlugs.has(slug) ? page.featureImage : undefined} />
     <PageContent slug={slug} page={page} searchParams={searchParams} articles={articles} isGuide={isGuide} />
   </>;
 }

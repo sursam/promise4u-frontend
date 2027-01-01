@@ -13,7 +13,7 @@ const MetadataContext = createContext<MetadataContextType | undefined>(undefined
 export function MetadataProvider({ children }: { children: ReactNode }) {
   const [metadata, setMetadata] = useState<Metadata>({
     title: 'Promise4u',
-    description: 'Elder care and family support in Kolkata and nearby areas.',
+    description: 'Elder care and family support in South Kolkata.',
   })
 
   return (

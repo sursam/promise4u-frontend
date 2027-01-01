@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { publicPost } from '@/lib/public-client';
 
-export default function ContactForm({ services, selectedService, button = 'Send Enquiry' }) {
+export default function ContactForm({ services, selectedService, initialSubject = '', button = 'Send Enquiry' }) {
   const [serviceSlug, setServiceSlug] = useState(selectedService);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
@@ -48,14 +48,14 @@ export default function ContactForm({ services, selectedService, button = 'Send 
         <label htmlFor="contact-email">Email</label>
         <input id="contact-email" name="email" type="email" autoComplete="email" placeholder="Your Email" required maxLength={191} />
       </div>
-      {Boolean(services.length) && <details className="form-one__control form-one__control--full p4-contact-details" open={selectedService ? true : undefined}>
+      {(Boolean(services.length) || Boolean(initialSubject)) && <details className="form-one__control form-one__control--full p4-contact-details" open={selectedService || initialSubject ? true : undefined}>
         <summary>Add a service or subject</summary>
         <label htmlFor="contact-service">Service</label>
         <select id="contact-service" name="serviceSlug" value={serviceSlug} onChange={event => setServiceSlug(event.target.value)}>
           <option value="">General enquiry</option>
           {services.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}
         </select>
-        {!serviceSlug && <><label htmlFor="contact-subject">Subject (optional)</label><input id="contact-subject" type="text" name="subject" placeholder="Subject" minLength={2} maxLength={191} /></>}
+        {!serviceSlug && <><label htmlFor="contact-subject">Subject (optional)</label><input id="contact-subject" type="text" name="subject" defaultValue={initialSubject} placeholder="Subject" minLength={2} maxLength={191} /></>}
       </details>}
       <div className="form-one__control form-one__control--full">
         <label htmlFor="contact-message">Message</label>
