@@ -17,7 +17,11 @@ function ContactInfo({ icon, title, children }) {
 }
 
 export default async function Contact({ searchParams }) {
-  const { service } = await searchParams;
+  const { service, plan, period, topic } = await searchParams;
+  const planSubject = typeof plan === 'string' && plan.trim() && plan.length <= 130
+    ? `Membership enquiry: ${plan.trim()}${['Quarterly', 'Half-yearly', 'Yearly'].includes(period) ? ` (${period})` : ''}`
+    : '';
+  const initialSubject = topic === 'partnership' ? 'Partnership enquiry' : planSubject;
   const [page, { services }, { siteSettings }] = await Promise.all([
     publicPage('contact-us'),
     optionalApi('services?status=active&sortBy=createdAt&sortOrder=asc&limit=100', { services: [] }),
@@ -25,20 +29,22 @@ export default async function Contact({ searchParams }) {
   ]);
   const fields = page.fields;
   const selected = services.find(item => item.slug === service)?.slug || '';
-  const address = siteSettings?.header?.address || siteSettings?.footer?.address || area;
+  const careArea = siteSettings?.header?.address || area;
+  const registeredAddress = siteSettings?.footer?.address;
   const phone = siteSettings?.header?.phone || siteSettings?.footer?.phone;
   const email = siteSettings?.header?.email || siteSettings?.footer?.email;
   const map = getMapEmbedUrl(fields.care_contact_map_url);
   const illustration = photo(fields.care_contact_illustration, templateImages + 'shapes/contact-2-1.png');
   return <>
-    <PageHeader title={page.title} banner={fields.care_page_banner} pageKey="contact-us" breadcrumb="Contact" />
+    <PageHeader title={page.title} banner={fields.care_page_banner} pageKey="contact-us" />
     <section className="contact-one">
       <div className="container"><div className="row gutter-y-30">
         <div className="col-lg-5"><div className="contact-one__content">
           <h2 className="contact-one__title sec-title__title bw-split-in-up">{page.heading || page.title}</h2>
           <RichText html={page.description} className="contact-one__text" />
           <ul className="list-unstyled contact-one__info">
-            <ContactInfo icon="icon-location-pin" title={fields.care_contact_area_label || 'Care Areas'}><a href="/locations">{address}</a></ContactInfo>
+            <ContactInfo icon="icon-location-pin" title={fields.care_contact_area_label || 'Care Areas'}><a href="/locations">{careArea}</a></ContactInfo>
+            {registeredAddress && registeredAddress !== careArea && <ContactInfo icon="icon-location-pin" title="Registered Office">{registeredAddress}</ContactInfo>}
             <ContactInfo icon="icon-customer-support" title={fields.care_contact_support_label || 'Support'}>
               {phone && <a href={'tel:' + phone}>{phone}</a>}{phone && email && <br />}{email && <a href={'mailto:' + email}>{email}</a>}
               {!phone && !email && <a href="#contact-form">Send us a message</a>}
@@ -66,7 +72,7 @@ export default async function Contact({ searchParams }) {
           </div>
         </div>
         <div className="col-lg-7 wow fadeInUp" data-wow-delay="200ms">
-          <ContactForm key={selected} services={services.map(({ slug, title }) => ({ slug, title }))} selectedService={selected} button={fields.care_contact_form_button || 'Send Enquiry'} />
+          <ContactForm key={selected || initialSubject} services={services.map(({ slug, title }) => ({ slug, title }))} selectedService={selected} initialSubject={initialSubject} button={fields.care_contact_form_button || 'Send Enquiry'} />
         </div>
       </div></div>
     </section>

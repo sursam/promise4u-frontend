@@ -48,11 +48,11 @@ export default function PlanList() {
         </Row>
         {loading ? <p role="status"><Spinner as="span" size="sm" aria-hidden="true" /> Loading plans…</p> : error ? <p role="alert">{error}</p> :
           <Table responsive className="align-middle roles-table cms-pages-table cms-plans-table">
-            <thead><tr><th>Plan</th><th>Price (INR)</th><th>Billing Period</th><th>Display Order</th><th>Status</th><th className="cms-actions-heading">Actions</th></tr></thead>
+            <thead><tr><th>Plan</th><th>Quarterly</th><th>Half-yearly</th><th>Yearly</th><th>Single-period price</th><th>Display Order</th><th>Status</th><th className="cms-actions-heading">Actions</th></tr></thead>
             <tbody>
-              {matching.length === 0 && <tr><td colSpan={6}>No plans found.</td></tr>}
+              {matching.length === 0 && <tr><td colSpan={8}>No plans found.</td></tr>}
               {matching.map(plan => <tr key={plan.id}>
-                <td>{plan.title}</td><td>{planPrice(plan.price)}</td><td>{plan.period}</td><td>{plan.sortOrder}</td>
+                <td>{plan.title}</td><td>{plan.quarterlyPrice ? planPrice(plan.quarterlyPrice) : "—"}</td><td>{plan.halfYearlyPrice ? planPrice(plan.halfYearlyPrice) : "—"}</td><td>{plan.yearlyPrice ? planPrice(plan.yearlyPrice) : "—"}</td><td>{plan.price ? planPrice(plan.price) + (plan.period ? " / " + plan.period : "") : "—"}</td><td>{plan.sortOrder}</td>
                 <td><span className={`cms-status cms-status-${plan.status}`}>{plan.status === "active" ? "Active" : "Inactive"}</span></td>
                 <td>{can("edit", "plans-management") && <RowActions label={plan.title}><Dropdown.Item as={Link} href={`/plans/edit/${encodeURIComponent(plan.id)}`}>Edit</Dropdown.Item></RowActions>}</td>
               </tr>)}

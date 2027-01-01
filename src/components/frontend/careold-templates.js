@@ -263,18 +263,16 @@ export const portfolio = `<section class="portfolio-one">
         </section>
 `;
 
-export const processItem = `<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="{{delay}}">
+export const processItem = `<li class="p4-care-step">
                         <div class="work-process-one__item text-center">
-                            <div class="work-process-one__item__icon">
-                                <div class="work-process-one__item__icon__dot"></div>
-                                <div class="work-process-one__item__icon__dot"></div>
+                            <div class="work-process-one__item__icon" aria-hidden="true">
                                 <div class="work-process-one__item__icon__inner"><i class="{{icon}}"></i></div>
                             </div>
                             <h4 class="work-process-one__item__title">{{title:lines}}</h4>
                             <p class="work-process-one__item__text">{{text}}</p>
-                            <div class="work-process-one__item__number"></div>
+                            <div class="work-process-one__item__number" aria-hidden="true"></div>
                         </div>
-                    </div>
+                    </li>
 `;
 
 export const process = `<section class="work-process-one">
@@ -283,11 +281,10 @@ export const process = `<section class="work-process-one">
                     <div class="sec-title__tagline bw-split-in-up-fast"><span class="sec-title__tagline__border"></span>{{tagline}}<span class="sec-title__tagline__border"></span></div>
                     <h3 class="sec-title__title bw-split-in-up">{{heading:lines}}</h3>
                 </div>
-                <div class="row gutter-y-30">
+                <ol class="p4-care-steps" role="list">
                     {{items:html}}
-                </div>
+                </ol>
             </div>
-            <div class="work-process-one__border wow fadeInUp" data-wow-delay="300ms" style="background-image: url(/careold/assets/images/shapes/work-process-one-border.png);"></div>
         </section>
 `;
 
@@ -414,7 +411,6 @@ export const articlesItem = `<div class="item">
                                     <a href="{{href}}" class="blog-card__image__link"><span class="sr-only">{{title}}</span></a>
                                 </div>
                                 <div class="blog-card__cate"><a href="{{archive}}">{{category}}</a></div>
-                                <div class="blog-card__date">{{date:html}}</div>
                             </div>
                             <div class="blog-card__content">
                                 <ul class="list-unstyled blog-card__meta"><li><i class="fas fa-user" aria-hidden="true"></i> {{byline}}</li></ul>

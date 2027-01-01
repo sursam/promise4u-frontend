@@ -1,5 +1,5 @@
 export const assets = '/promise4u/images';
-export const area = 'Kolkata, Sonarpur & nearby areas';
+export const area = 'South Kolkata';
 export const defaultNav = [
   ['Home', '/'], ['About Us', '/about-us'], ['Services', '/services'],
   ['Care Plans', '/care-plans'], ['FAQ', '/faq'], ['Contact', '/contact-us'],

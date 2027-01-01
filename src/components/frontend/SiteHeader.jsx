@@ -24,6 +24,7 @@ function MenuItems({ menus, nested = false }) {
 }
 
 export default function SiteHeader({ header, menus, socials, fields }) {
+  const topMenus = (menus ?? defaultNav).filter(item => item.url !== '/senior-happiness-club');
   const logo = header?.siteLogo === assets + '/logo.webp'
     ? '/branding/promise4u-transparent.png'
     : photo(header?.siteLogo, '/branding/promise4u-transparent.png');
@@ -32,13 +33,12 @@ export default function SiteHeader({ header, menus, socials, fields }) {
       <div className="container-fluid"><div className="topbar-one__inner">
         <ul className="list-unstyled topbar-one__info">
           <li className="topbar-one__info__item"><i className="fas fa-map-marker-alt topbar-one__info__icon" aria-hidden="true" /><a href="/locations">{header?.address || area}</a></li>
-          {header?.email && <li className="topbar-one__info__item"><i className="fas fa-envelope topbar-one__info__icon" aria-hidden="true" /><a href={'mailto:' + header.email}>{header.email}</a></li>}
         </ul>
         <div className="topbar-one__right">
           {fields.care_topbar_note && <p className="topbar-one__text"><i className="fas fa-phone-square-alt topbar-one__text__icon" aria-hidden="true" />{fields.care_topbar_note}</p>}
           <ul className="list-unstyled topbar-one__links p4-topbar-actions">
             <li><a href="/faq" aria-label="Help"><i className="fas fa-question-circle" aria-hidden="true" /><span aria-hidden="true">Help</span></a></li>
-            <li><a href="/contact-us" aria-label="Contact"><i className="fas fa-envelope" aria-hidden="true" /><span aria-hidden="true">Contact</span></a></li>
+            {header?.email && <li><a href={'mailto:' + header.email} aria-label="Contact"><i className="fas fa-envelope" aria-hidden="true" /><span aria-hidden="true">Contact</span></a></li>}
           </ul>
           {!!socials.length && <div className="topbar-one__social"><SocialLinks socials={socials} /></div>}
         </div>
@@ -46,8 +46,8 @@ export default function SiteHeader({ header, menus, socials, fields }) {
     </div>
     <header className="main-header sticky-header sticky-header--normal">
       <div className="container-fluid"><div className="main-header__inner">
-        <div className="main-header__logo"><a href="/"><img src={logo} width="232" alt={header?.siteLogoAlt || 'Promise4u Elder Care'} /></a></div>
-        <nav className="main-header__nav main-menu" aria-label="Main navigation"><MenuItems menus={menus ?? defaultNav} /></nav>
+        <div className="main-header__logo"><a href="/"><img src={logo} width="232" alt={header?.siteLogoAlt || 'Promise4u Care Services Pvt Ltd'} /></a></div>
+        <nav className="main-header__nav main-menu" aria-label="Main navigation"><MenuItems menus={topMenus} /></nav>
         <div className="main-header__right">
           <button className="mobile-nav__btn mobile-nav__toggler p4-template-icon-button" type="button" aria-label="Open navigation"><span /><span /><span /></button>
           <div className="main-header__info">
@@ -68,7 +68,7 @@ export function TemplateOverlays({ header, socials }) {
       <div className="mobile-nav__overlay mobile-nav__toggler" />
       <div className="mobile-nav__content">
         <button type="button" aria-label="Close navigation" className="mobile-nav__close mobile-nav__toggler p4-template-icon-button"><i className="fa fa-times" aria-hidden="true" /></button>
-        <div className="logo-box"><a href="/"><img src={photo(header?.siteLogo, assets + '/logo.webp')} width="155" alt={header?.siteLogoAlt || 'Promise4u Elder Care'} /></a></div>
+        <div className="logo-box"><a href="/"><img src={photo(header?.siteLogo, assets + '/logo.webp')} width="155" alt={header?.siteLogoAlt || 'Promise4u Care Services Pvt Ltd'} /></a></div>
         <nav className="mobile-nav__container" aria-label="Mobile navigation" />
         <ul className="mobile-nav__contact list-unstyled">
           {header?.email && <li><i className="fa fa-envelope" aria-hidden="true" /><a href={'mailto:' + header.email}>{header.email}</a></li>}

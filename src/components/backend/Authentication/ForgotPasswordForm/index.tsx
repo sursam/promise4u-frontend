@@ -232,7 +232,7 @@ const ForgotPasswordForm = () => {
                 <Image
                   src="/branding/promise4u-transparent.png"
                   className="auth-panel-logo"
-                  alt="Promise4u Elder Care"
+                  alt="Promise4u Care Services Pvt Ltd"
                   width={260}
                   height={96}
                 />

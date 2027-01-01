@@ -92,7 +92,34 @@ export default function CareoldHome({ home, about, services, faqs, testimonials,
     })),
   }));
   if (articles.length) sections.push(renderTemplate(template.articles, {
-    ...headingFields(fields, 'care_articles'), items: renderCards(template.articlesItem, articles.slice(0, 3), article => articleCard(article, 'Learn More')),
+    ...headingFields(fields, 'care_articles'), items: renderCards(template.articlesItem, articles, article => articleCard(article, 'Learn More')),
   }));
-  return <><h1 className="p4-screen-reader">{home.heading || home.title}</h1>{sections.map((html, index) => <div key={index} className="p4-template-section" dangerouslySetInnerHTML={{ __html: html }} />)}</>;
+  const audiences = list('care_audiences');
+  return <>
+    <h1 className="p4-screen-reader">{home.heading || home.title}</h1>
+    {sections.map((html, index) => <div key={index} className="p4-template-section" dangerouslySetInnerHTML={{ __html: html }} />)}
+    {(audiences.length > 0 || fields.care_closing_heading) && <section className="p4-home-care">
+      <div className="container">
+        {audiences.length > 0 && <>
+          <h2 className="sec-title__title text-center">Who We Care For</h2>
+          <ul className="p4-care-audiences" role="list">
+            {audiences.map((item, index) => <li key={index}>
+              <i className="icon-check" aria-hidden="true" />
+              <span>{item.title}</span>
+            </li>)}
+          </ul>
+        </>}
+        {fields.care_closing_heading && <div className="p4-home-consultation">
+          <div>
+            <h2>{fields.care_closing_heading}</h2>
+            {fields.care_closing_copy && <p>{fields.care_closing_copy}</p>}
+          </div>
+          <a href="/contact-us">
+            {fields.care_closing_button || 'Book a Care Consultation'}
+            <i className="icon-up-right-arrow" aria-hidden="true" />
+          </a>
+        </div>}
+      </div>
+    </section>}
+  </>;
 }

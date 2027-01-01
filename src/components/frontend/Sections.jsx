@@ -11,9 +11,11 @@ const pageBanners = new Map([
   ['locations', templateImages + 'resources/why-choose-1-1.jpg'],
   ['reviews', templateImages + 'resources/about-1-1.jpg'],
   ['articles', templateImages + 'blog/blog-details-1.jpg'],
+  ['senior-happiness-club', '/promise4u/images/service-7.webp'],
+  ['partner-with-us', templateImages + 'resources/why-choose-1-1.jpg'],
 ]);
 
-export async function PageHeader({ title, banner, pageKey, contextualBanner, parent, breadcrumb = title }) {
+export async function PageHeader({ title, banner, pageKey, contextualBanner }) {
   const custom = photo(banner);
   const contextual = photo(contextualBanner, pageBanners.get(pageKey) || '');
   const { siteSettings } = custom || contextual ? {} : await optionalApi('settings/site-settings', {});
@@ -24,11 +26,6 @@ export async function PageHeader({ title, banner, pageKey, contextualBanner, par
     <div className="page-header__shape" />
     <div className="container">
       <h1 className="page-header__title bw-split-in-right">{title}</h1>
-      <ul className="careold-breadcrumb list-unstyled">
-        <li><a href="/">Home</a></li>
-        {parent && <li><a href={parent.href}>{parent.title}</a></li>}
-        <li><span aria-current="page">{breadcrumb}</span></li>
-      </ul>
     </div>
   </section>;
 }
